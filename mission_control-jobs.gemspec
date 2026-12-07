@@ -29,9 +29,6 @@ Gem::Specification.new do |spec|
   spec.add_dependency "actionpack", rails_version
   spec.add_dependency "actioncable", rails_version
   spec.add_dependency "railties", rails_version
-  spec.add_dependency "importmap-rails", ">= 1.2.1"
-  spec.add_dependency "turbo-rails"
-  spec.add_dependency "stimulus-rails"
   spec.add_dependency "irb", "~> 1.13"
 
   spec.add_development_dependency "resque"
