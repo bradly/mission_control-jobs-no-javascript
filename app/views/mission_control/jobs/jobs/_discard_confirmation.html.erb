@@ -1,0 +1,10 @@
+<% label = local_assigns.fetch(:label, "Discard") %>
+
+<details class="confirm-action">
+  <summary class="button is-danger is-light mr-0"><%= label %></summary>
+  <div class="confirm-action-popover box">
+    <p>This will delete <strong><%= discardable_name %></strong> and can't be undone.</p>
+
+    <%= button_to "Confirm discard", discardable_path, method: :post, class: "button is-danger" %>
+  </div>
+</details>

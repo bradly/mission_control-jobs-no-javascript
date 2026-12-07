@@ -1,7 +1,7 @@
 require_relative "test_helper"
 
 class ApplicationSystemTestCase < ActionDispatch::SystemTestCase
-  driven_by :selenium_chrome_headless, screen_size: [ 1200, 1000 ]
+  driven_by :rack_test
 
   include UIHelper
 

@@ -1,7 +1,3 @@
-require "importmap-rails"
-require "turbo-rails"
-require "stimulus-rails"
-
 module MissionControl
   module Jobs
     class Engine < ::Rails::Engine
@@ -96,19 +92,12 @@ module MissionControl
 
       initializer "mission_control-jobs.assets" do |app|
         app.config.assets.paths << root.join("app/assets/stylesheets")
-        app.config.assets.paths << root.join("app/javascript")
-        app.config.assets.precompile += %w[ mission_control_jobs_manifest ]
-      end
-
-      initializer "mission_control-jobs.importmap", after: "importmap" do |app|
-        MissionControl::Jobs.importmap.draw(root.join("config/importmap.rb"))
-        if app.config.importmap.sweep_cache && app.config.reloading_enabled?
-          MissionControl::Jobs.importmap.cache_sweeper(watches: root.join("app/javascript"))
-
-          ActiveSupport.on_load(:action_controller_base) do
-            before_action { MissionControl::Jobs.importmap.cache_sweeper.execute_if_updated }
-          end
-        end
+        app.config.assets.precompile += %w[
+          mission_control/jobs/application.css
+          mission_control/jobs/bulma.min.css
+          mission_control/jobs/forms.css
+          mission_control/jobs/jobs.css
+        ]
       end
     end
   end

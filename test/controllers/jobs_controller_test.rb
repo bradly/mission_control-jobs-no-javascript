@@ -114,6 +114,15 @@ class MissionControl::Jobs::JobsControllerTest < ActionDispatch::IntegrationTest
     assert_select "tr.job", 0
   end
 
+  test "date filters are preserved as filter inputs in operation links" do
+    get mission_control_jobs.application_jobs_url(@application, :failed, filter: { enqueued_at_start: "2024-01-01T10:00", enqueued_at_end: "2024-01-01T11:00" })
+
+    assert_response :ok
+    assert_includes response.body, "filter%5Benqueued_at_start%5D=2024-01-01T10%3A00"
+    assert_includes response.body, "filter%5Benqueued_at_end%5D=2024-01-01T11%3A00"
+    assert_not_includes response.body, "UTC.."
+  end
+
   test "get scheduled jobs filtered by scheduled_at date" do
     DummyJob.set(wait: 30.minutes).perform_later(42)
     DummyJob.set(wait: 3.hours).perform_later(43)

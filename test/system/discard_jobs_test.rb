@@ -13,8 +13,9 @@ class DiscardJobsTest < ApplicationSystemTestCase
   test "discard all failed jobs" do
     assert_equal 9, job_row_elements.length
 
-    accept_confirm do
-      click_on "Discard all"
+    within ".level-right .confirm-action" do
+      find("summary", text: "Discard all").click
+      click_on "Confirm discard"
     end
 
     assert_text "Discarded 9 jobs"
@@ -26,9 +27,8 @@ class DiscardJobsTest < ApplicationSystemTestCase
     expected_job_id = ActiveJob.jobs.failed.find { |job| job.serialized_arguments == [ "failing-arg-2" ] }.job_id
 
     within_job_row "failing-arg-2" do
-      accept_confirm do
-        click_on "Discard"
-      end
+      find("summary", text: "Discard").click
+      click_on "Confirm discard"
     end
 
     assert_text "Discarded job with id #{expected_job_id}"
@@ -40,11 +40,12 @@ class DiscardJobsTest < ApplicationSystemTestCase
     assert_equal 9, job_row_elements.length
 
     fill_in "filter[job_class_name]", with: "FailingReloadedJob"
-    send_keys :tab
+    click_on "Apply filters"
     assert_text /3 jobs found/i
 
-    accept_confirm do
-      click_on "Discard selection"
+    within ".level-right .confirm-action" do
+      find("summary", text: "Discard selection").click
+      click_on "Confirm discard"
     end
 
     assert_text /discarded 3 jobs/i
@@ -55,11 +56,12 @@ class DiscardJobsTest < ApplicationSystemTestCase
     assert_equal 9, job_row_elements.length
 
     fill_in "filter[queue_name]", with: "queue_2"
-    send_keys :tab
+    click_on "Apply filters"
     assert_text /5 jobs found/i
 
-    accept_confirm do
-      click_on "Discard selection"
+    within ".level-right .confirm-action" do
+      find("summary", text: "Discard selection").click
+      click_on "Confirm discard"
     end
 
     assert_text /discarded 5 jobs/i
@@ -71,9 +73,8 @@ class DiscardJobsTest < ApplicationSystemTestCase
     failed_job = ActiveJob.jobs.failed[2]
     visit job_path(failed_job.job_id)
 
-    accept_confirm do
-      click_on "Discard"
-    end
+    find("summary", text: "Discard").click
+    click_on "Confirm discard"
 
     assert_text "Discarded job with id #{failed_job.job_id}"
     assert_equal 8, job_row_elements.length

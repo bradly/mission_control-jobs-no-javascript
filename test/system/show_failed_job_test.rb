@@ -56,29 +56,15 @@ class ShowFailedJobsTest < ApplicationSystemTestCase
   end
 
   test "Does not offer Clean/Full buttons when a backtrace cleaner is not configured" do
-    setup do
-      # grab the current state
-      @backtrace_cleaner = MissionControl::Jobs.backtrace_cleaner
-      @applications = MissionControl::Jobs.backtrace_cleaner
+    original_backtrace_cleaner = MissionControl::Jobs.backtrace_cleaner
+    original_applications = MissionControl::Jobs.applications
 
-      # reset the state
-      MissionControl::Jobs.backtrace_cleaner = nil
-      MissionControl::Jobs.applications = Applications.new
+    MissionControl::Jobs.backtrace_cleaner = nil
+    MissionControl::Jobs.applications = MissionControl::Jobs::Applications.new
 
-      # Setup the application with what we had before *minus* a backtrace cleaner
-      @applications.each do |application|
-        MissionControl::Jobs.applications.add(application.name).tap do |it|
-          application.servers.each do |server|
-            it.add_servers(server.name, server.queue_adapter)
-          end
-        end
-      end
-    end
-
-    teardown do
-      # reset back to the known state before the start of the test
-      MissionControl::Jobs.backtrace_cleaner = @backtrace_cleaner
-      MissionControl::Jobs.applications = @application
+    original_applications.each do |application|
+      queue_adapters_by_name = application.servers.to_h { |server| [ server.name, server.queue_adapter ] }
+      MissionControl::Jobs.applications.add(application.name, queue_adapters_by_name)
     end
 
     visit jobs_path(:failed)
@@ -87,6 +73,9 @@ class ShowFailedJobsTest < ApplicationSystemTestCase
     end
 
     assert_no_selector ".backtrace-toggle-selector"
+  ensure
+    MissionControl::Jobs.backtrace_cleaner = original_backtrace_cleaner
+    MissionControl::Jobs.applications = original_applications
   end
 
   test "click on 'clean' shows a backtrace cleaned by the Rails default backtrace cleaner" do

@@ -23,11 +23,26 @@ module MissionControl::Jobs::JobFilters
     end
 
     def jobs_filter_param
-      if @job_filters&.any?
-        { filter: @job_filters }
+      return {} unless @job_filters&.any?
+
+      serialized_filters = @job_filters.each_with_object({}) do |(attribute, value), filters|
+        if value.is_a?(Range)
+          filters[:"#{attribute}_start"] = serialize_datetime_filter(value.begin)
+          filters[:"#{attribute}_end"] = serialize_datetime_filter(value.end)
+        else
+          filters[attribute] = value
+        end
+      end.compact
+
+      if serialized_filters.any?
+        { filter: serialized_filters }
       else
         {}
       end
+    end
+
+    def serialize_datetime_filter(value)
+      value&.strftime("%Y-%m-%dT%H:%M")
     end
 
     def date_range_params(attribute)

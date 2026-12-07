@@ -40,3 +40,27 @@ table.jobs {
         width: 40%;
     }
 }
+
+.confirm-action {
+    position: relative;
+}
+
+.confirm-action > summary {
+    list-style: none;
+}
+
+.confirm-action > summary::marker {
+    content: "";
+}
+
+.confirm-action > summary::-webkit-details-marker {
+    display: none;
+}
+
+.confirm-action-popover {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.25rem);
+    width: 20rem;
+    z-index: 10;
+}

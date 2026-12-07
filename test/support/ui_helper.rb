@@ -1,7 +1,6 @@
 module UIHelper
-  def hover_app_selector(and_click:)
-    find(".application-selector").hover
-    find(".application-selector .navbar-item", text: and_click).click
+  def select_application(name)
+    find(".application-selector .navbar-item", text: name).click
   end
 
   def click_on_server_selector(name)

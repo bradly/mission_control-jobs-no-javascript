@@ -12,7 +12,7 @@ class ChangeAppsAndServersTest < ApplicationSystemTestCase
     visit queues_path
     assert_empty job_row_elements
 
-    hover_app_selector and_click: /hey/i
+    select_application /hey/i
     assert_equal 1, queue_row_elements.length
 
     click_on "hey_queue"

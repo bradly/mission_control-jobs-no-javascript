@@ -32,7 +32,7 @@ Once you set up [Authentication](#authentication), you should be able to access 
 
 ### API-only apps or apps using `vite_rails` and other asset pipelines outside Rails
 
-If you want to use this gem with an [API-only Rails app](https://guides.rubyonrails.org/api_app.html) or an app that's using `vite_ruby`/`vite_rails`, or some other custom asset pipeline different from Sprockets and Propshaft, you need one more thing: configure an asset pipeline so you can serve the JavaScript and CSS included in this gem. We recommend to use [`Propshaft`](https://github.com/rails/propshaft). You simply need to add this line to your application's Gemfile:
+If you want to use this gem with an [API-only Rails app](https://guides.rubyonrails.org/api_app.html) or an app that's using `vite_ruby`/`vite_rails`, or some other custom asset pipeline different from Sprockets and Propshaft, you need one more thing: configure an asset pipeline so you can serve the CSS included in this gem. We recommend to use [`Propshaft`](https://github.com/rails/propshaft). You simply need to add this line to your application's Gemfile:
 
 ```ruby
 gem "propshaft"
@@ -342,7 +342,7 @@ bin/setup
 ```
 This will load a bunch of jobs as seeds.
 
-We have both unit and functional tests and system tests. If you want to run system tests, you'd need to install [ChromeDriver](https://chromedriver.chromium.org/). Then, you'll be able to run the tests as:
+We have both unit and functional tests and system tests. Because this fork's UI is JavaScript-free, system tests use Capybara's RackTest driver and do not require ChromeDriver:
 ```
 bin/rails test test/system
 ```

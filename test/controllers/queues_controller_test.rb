@@ -21,6 +21,7 @@ class MissionControl::Jobs::QueuesControllerTest < ActionDispatch::IntegrationTe
     assert_select "tbody tr", 1
     assert_select "tbody td", "default"
     assert_select "tbody td", "1"
+    assert_select "script", count: 0
   end
 
   test "truncate long job arguments in the queue's job list" do
@@ -34,11 +35,5 @@ class MissionControl::Jobs::QueuesControllerTest < ActionDispatch::IntegrationTe
     get mission_control_jobs.application_job_url(@application, job.job_id)
     assert_response :ok
     assert_includes response.body, "a" * 1000
-  end
-
-  test "turbo prefetch is disabled" do
-    get mission_control_jobs.application_queues_url(@application)
-
-    assert_select %(meta[name="turbo-prefetch"][content="false"])
   end
 end

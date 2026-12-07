@@ -1,6 +1,5 @@
 <div class="filter level-left">
-  <%= form_for :filter, url: application_jobs_path(MissionControl::Jobs::Current.application, jobs_status), method: :get,
-    data: { controller: "form", action: "change->form#submit" } do |form| %>
+  <%= form_for :filter, url: application_jobs_path(MissionControl::Jobs::Current.application, jobs_status), method: :get do |form| %>
 
     <div class="field is-grouped is-grouped-multiline">
       <div class="control">
@@ -40,6 +39,10 @@
           <option value="<%= queue_name %>"></option>
         <% end %>
       </datalist>
+
+      <div class="control is-align-self-flex-end">
+        <%= form.submit "Apply filters", class: "button is-link" %>
+      </div>
 
       <div class="control is-align-self-flex-end">
         <%= link_to "Clear", application_jobs_path(MissionControl::Jobs::Current.application, jobs_status, job_class_name: nil, queue_name: nil, finished_at: nil..nil), class: "button" %>
